@@ -3,7 +3,7 @@
        A simple tool for extracting an Adobe Flash movie from a standalone movie
                 This software was made by Popov Evgeniy Alekseyevich
 
-                               Version 0.3.5.1
+                               Version 0.3.9
 
 The program description.
 
@@ -14,20 +14,25 @@ This program takes the target file name as the command-line argument.
 Exit codes.
 
 0: The operation was successfully completed.
-1: Can't open the input file.
-2: Can't create the output file.
-3: Can't read data!
-4: Can't write data!
-5: Can't jump to the target offset.
-6: Can't get the file size!
-7: Can't allocate memory.
-8: The executable file of the Flash Player projector was corrupted.
-9: The standalone movie was corrupted.
-10: The command-line arguments are invalid!
+1: The input file name is empty.
+2: The output file name is empty.
+3: Can't open the input file.
+4: Can't create the output file.
+5: Can't read data!
+6: Can't write data!
+7: Can't close the output file correctly.
+8: Can't jump to the target offset.
+9: Can't get the file size!
+10: Can't rewind the file!
+11: The file is too big.
+12: Can't allocate memory.
+13: The executable file of the Flash Player projector was corrupted.
+14: The standalone movie was corrupted.
+15: The command-line arguments are invalid!
 
 License.
 
-This program is distributed under the GNU GENERAL PUBLIC LICENSE.
+This program is distributed under the GNU GENERAL PUBLIC LICENSE (version 2 or later) terms.
 
 The source code.
 
@@ -57,3 +62,4 @@ Version history.
 0.3.3-0.3.4: The file processing has been improved.
 0.3.5: The small changes.
 0.3.5.1: The documentation has been updated.
+0.3.6-0.3.9: The file processing has been improved.
