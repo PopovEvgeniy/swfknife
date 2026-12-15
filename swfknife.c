@@ -48,9 +48,9 @@ int main(int argc, char *argv[])
 void show_intro()
 {
  putchar('\n');
- puts("Swf knife 0.3.9");
+ puts("Swf knife 0.4");
  puts("A simple tool for extracting an Adobe flash movie from a standalone movie");
- puts("This sofware was made by Popov Evgeniy Alekseyevich,2022-2026 years");
+ puts("This software was made by Popov Evgeniy Alekseyevich,2022-2026 years");
  puts("This software is distributed under the GNU GENERAL PUBLIC LICENSE (version 2 or later) terms");
  putchar('\n');
 }
