@@ -12,6 +12,7 @@ void read_data(void *data,const size_t length,FILE *input);
 void write_data(const void *data,const size_t length,FILE *output);
 void go_offset(FILE *target,const unsigned long int offset);
 unsigned long int get_file_size(FILE *target);
+void check_output_file(const unsigned long int length);
 char *get_memory(const size_t length);
 void check_executable(FILE *input);
 unsigned long int check_signature(FILE *input);
@@ -48,7 +49,7 @@ int main(int argc, char *argv[])
 void show_intro()
 {
  putchar('\n');
- puts("Swf knife 0.4");
+ puts("Swf knife 0.4.1");
  puts("A simple tool for extracting an Adobe flash movie from a standalone movie");
  puts("This software was made by Popov Evgeniy Alekseyevich,2022-2026 years");
  puts("This software is distributed under the GNU GENERAL PUBLIC LICENSE (version 2 or later) terms");
@@ -164,10 +165,20 @@ unsigned long int get_file_size(FILE *target)
  }
  if (length>INT_MAX)
  {
-  show_error("The file is too big");
+  show_error("The file is too big!");
   exit(BIG_FILE_ERROR);
  }
  return length;
+}
+
+void check_output_file(const unsigned long int length)
+{
+ if (length<SERVICE_LENGTH)
+ {
+  show_error("The output file is too small!");
+  exit(SMALL_FILE_ERROR);
+ }
+
 }
 
 char *get_memory(const size_t length)
@@ -324,8 +335,14 @@ void decompile(const char *target,const char *flash)
  input=open_input_file(target);
  check_executable(input);
  total=get_file_size(input);
+ check_output_file(total);
  go_offset(input,total-SERVICE_LENGTH);
  movie=check_signature(input);
+ if (movie>=(total-SERVICE_LENGTH))
+ {
+  show_error("The standalone movie was corrupted");
+  exit(INVALID_FLASH_MOVIE_ERROR);
+ }
  go_offset(input,total-movie-SERVICE_LENGTH);
  output=create_output_file(flash);
  fast_data_dump(input,output,(size_t)movie);
