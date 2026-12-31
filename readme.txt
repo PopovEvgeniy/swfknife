@@ -3,7 +3,11 @@
        A simple tool for extracting an Adobe Flash movie from a standalone movie
                 This software was made by Popov Evgeniy Alekseyevich
 
-                               Version 0.4.1
+                               Version 0.4.2
+
+System requirements.
+
+Windows 2000 or higher.
 
 The program description.
 
@@ -66,3 +70,4 @@ Version history.
 0.3.6-0.3.9: The file processing has been improved.
 0.4: The small changes.
 0.4.1: A small bug has been fixed.
+0.4.2: The path processing has been improved.
